@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>12/12 • Our Moonlit Universe | Happy 18th Birthday, My Love 🌙✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js for True 3D Enter-Inside-The-Planet Memory Universe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-lunar: #040714;
+      --bg-lunar-deep: #090e26;
+      --moon-silver: #e2e8f0;
+      --champagne-gold: #fde68a;
+      --rose-aurora: #f472b6;
+      --indigo-mist: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-lunar);
+      color: #f8fafc;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-celestial { font-family: 'Cinzel Decorative', serif; }
+    .font-poetic { font-family: 'Cormorant Garamond', serif; }
+
+    .lunar-backdrop {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(129, 140, 248, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 82% 72%, rgba(244, 114, 182, 0.13) 0%, transparent 50%),
+        radial-gradient(circle at 50% 45%, #090e26 0%, #040714 100%);
+    }
+
+    .moonlit-glass {
+      background: rgba(10, 16, 38, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.2);
+    }
+
+    /* =====================================================================
+       ACT I: STRICTLY CENTERED 17 -> 18 LUNAR ASTROLABE PORTAL
+       ===================================================================== */
+    #act1Portal {
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 1rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .ring-cw { animation: spinCW 54s linear infinite; }
+    .ring-ccw { animation: spinCCW 40s linear infinite; }
+
+    @keyframes moonlightPulse {
+      0%, 100% {
+        text-shadow: 0 0 28px rgba(226, 232, 240, 0.78), 0 0 65px rgba(129, 140, 248, 0.55);
+      }
+      50% {
+        text-shadow: 0 0 44px rgba(253, 230, 138, 0.92), 0 0 92px rgba(226, 232, 240, 0.85);
+      }
+    }
+    .glow-17 { animation: moonlightPulse 3.2s ease-in-out infinite; }
+
+    @keyframes popEighteen {
+      0% { transform: scale(0.32) rotate(-12deg); opacity: 0; filter: blur(12px); }
+      65% { transform: scale(1.14) rotate(2deg); opacity: 1; filter: blur(0px); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-18-reveal {
+      animation: popEighteen 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes implodingSeventeen {
+      0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+      60% { transform: scale(1.22); opacity: 1; filter: brightness(2.6) blur(2px); }
+      100% { transform: scale(0.05) rotate(18deg); opacity: 0; filter: brightness(5) blur(10px); }
+    }
+    .animate-17-implode {
+      animation: implodingSeventeen 0.42s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+    }
+
+    @keyframes supernovaShockwave {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 1; border-width: 5px; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; border-width: 1px; }
+    }
+    .supernova-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      border: 4px solid #fde68a;
+      box-shadow: 0 0 45px #fde68a, inset 0 0 30px #93c5fd;
+      pointer-events: none;
+      z-index: 45;
+      animation: supernovaShockwave 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* =====================================================================
+       ACT II: 3D ENTER-INSIDE-THE-PLANET MEMORY UNIVERSE
+       ===================================================================== */
+    #planetUniverseCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #planetUniverseCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* =====================================================================
+       ACT III: WHAT YOU MEAN TO MY LIFE
+       ===================================================================== */
+    .meaning-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .meaning-card.active-pillar {
+      border-color: rgba(253, 230, 138, 0.88);
+      box-shadow: 0 20px 55px rgba(129, 140, 248, 0.28), inset 0 0 32px rgba(253, 230, 138, 0.12);
+      transform: translateY(-4px);
+    }
+
+    /* =====================================================================
+       ACT IV: 18 LUNAR LIGHTS HEART CONSTELLATION & PIANO RIPPLES
+       ===================================================================== */
+    @keyframes lunarLightPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.24); }
+    }
+    .light-orb-lit {
+      animation: lunarLightPulse 2.2s infinite ease-in-out;
+      filter: drop-shadow(0 0 12px #fde68a) drop-shadow(0 0 26px #93c5fd);
+    }
+
+    @keyframes moonbeamRipple {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      100% { transform: scale(3.1); opacity: 0; }
+    }
+    .moon-ripple-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: moonbeamRipple 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* =====================================================================
+       ACT V: INTERACTIVE MOONLIT BIRTHDAY CAKE WITH CANDLES & SPLIT
+       ===================================================================== */
+    @keyframes candleFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      33% { transform: scale(1.08, 0.92) rotate(3deg); opacity: 0.92; }
+      66% { transform: scale(0.94, 1.07) rotate(-1deg); opacity: 0.98; }
+    }
+    .candle-flame {
+      animation: candleFlicker 0.55s infinite ease-in-out;
+      box-shadow: 0 0 16px #fde68a, 0 0 34px #f59e0b, 0 0 52px #93c5fd;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.85; }
+      100% { transform: translate(-50%, -44px) scale(1.85); opacity: 0; }
+    }
+    .candle-smoke {
+      animation: smokeRise 1.45s ease-out forwards;
+    }
+
+    .cake-half-left, .cake-half-right {
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cake-split-open .cake-half-left {
+      transform: translateX(-72px) rotate(-6deg);
+    }
+    .cake-split-open .cake-half-right {
+      transform: translateX(72px) rotate(6deg);
+    }
+
+    .cake-secret-core {
+      opacity: 0;
+      transform: scale(0.75) translateY(12px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .cake-split-open .cake-secret-core {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #040714; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #93c5fd, #fde68a);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="lunar-backdrop antialiased selection:bg-indigo-400 selection:text-slate-950">
+
+  <!-- =====================================================================
+       FLOATING MOONLIT NAVIGATION BAR
+       ===================================================================== -->
+  <header
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-4xl moonlit-glass rounded-full px-5 sm:px-7 py-2.5 flex items-center justify-between shadow-2xl"
+  >
+    <a href="#act1Portal" class="flex items-center gap-2 text-xs sm:text-sm font-celestial tracking-wider text-amber-200">
+      <span>🌙</span>
+      <span>12/12 • XVIII</span>
+    </a>
+
+    <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-200/85">
+      <a href="#act2Universe" class="hover:text-amber-200 transition">NASA 3D Planets</a>
+      <a href="#act3Meaning" class="hover:text-amber-200 transition">What You Mean</a>
+      <a href="#act4Lights" class="hover:text-amber-200 transition">18 Piano Lights</a>
+      <a href="#act5Cake" class="hover:text-amber-200 transition">18th Moon Cake</a>
+    </nav>
+
+    <span class="text-[11px] font-celestial tracking-widest text-sky-200/90 uppercase">
+      ✨ Moonlit Edition
+    </span>
+  </header>
+
+  <!-- =====================================================================
+       ACT I: STRICTLY CENTERED '17' -> '18' LUNAR PORTAL
+       ===================================================================== -->
+  <section id="act1Portal">
+    <div class="absolute w-[340px] sm:w-[580px] h-[340px] sm:h-[580px] rounded-full bg-gradient-to-tr from-indigo-400/20 via-slate-200/15 to-amber-200/20 blur-[125px] pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center">
+      <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full moonlit-glass text-amber-200 text-[11px] sm:text-xs tracking-[0.26em] uppercase mb-5">
+        <span>🌙</span>
+        <span>December 12 • 12 / 12</span>
+        <span>✦</span>
+      </div>
+
+      <div class="relative my-2 flex items-center justify-center mx-auto">
+        <svg viewBox="0 0 360 360" class="w-[290px] sm:w-[375px] h-[290px] sm:h-[375px] ring-cw opacity-85 pointer-events-none">
+          <circle cx="180" cy="180" r="170" fill="none" stroke="rgba(226,232,240,0.28)" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="180" cy="180" r="146" fill="none" stroke="rgba(253,230,138,0.38)" stroke-width="1.2" />
+          <path d="M180 8 A12 12 0 1 0 190 24 A9 9 0 1 1 180 8 Z" fill="#fde68a" />
+          <polygon points="180,346 185,334 175,334" fill="#e2e8f0" />
+        </svg>
+
+        <svg viewBox="0 0 280 280" class="absolute w-[220px] sm:w-[290px] h-[220px] sm:h-[290px] ring-ccw opacity-75 pointer-events-none">
+          <circle cx="140" cy="140" r="126" fill="none" stroke="rgba(147,197,253,0.45)" stroke-width="1" stroke-dasharray="10 5" />
+          <rect x="52" y="52" width="176" height="176" fill="none" stroke="rgba(253,230,138,0.24)" stroke-width="1" transform="rotate(45 140 140)" />
+        </svg>
+
+        <button
+          id="ageTransformBtn"
+          aria-label="Tap 17 to turn 18"
+          class="group relative w-[184px] sm:w-[224px] h-[184px] sm:h-[224px] rounded-full bg-gradient-to-b from-[#131c3d]/95 to-[#060a1a]/95 border-2 border-slate-200/60 shadow-[0_0_55px_rgba(147,197,253,0.38)] flex flex-col items-center justify-center p-4 cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+        >
+          <span id="medallionTopTag" class="text-[10px] sm:text-xs tracking-[0.26em] uppercase text-sky-200 font-semibold">
+            12 / 12
+          </span>
+
+          <span
+            id="ageDisplayNumber"
+            class="font-celestial text-6xl sm:text-7xl font-black text-slate-100 glow-17 my-1 leading-none"
+          >
+            17
+          </span>
+
+          <span id="medallionBottomTag" class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-amber-200 animate-pulse">
+            12/12 • Tap to Turn 18
+          </span>
+        </button>
+      </div>
+
+      <div class="w-full max-w-xl mx-auto mt-5 flex flex-col items-center justify-center text-center">
+        <h1 id="heroHeadline" class="font-celestial text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide text-white leading-tight text-center">
+          Under the 12/12 Moon,<br />
+          <span class="bg-gradient-to-r from-slate-100 via-amber-200 to-sky-200 bg-clip-text text-transparent">
+            Chapter Eighteen
+          </span>
+        </h1>
+
+        <p id="heroPoeticLine" class="font-poetic italic text-xl sm:text-2xl text-slate-200/85 mt-4 leading-relaxed px-2 text-center">
+          “Touch the 17 above to step into your 18th year under our 12/12 moon, my love.”
+        </p>
+
+        <div id="scrollDownIndicator" class="hidden mt-7 flex-col items-center justify-center text-amber-200/90 text-xs uppercase tracking-[0.24em]">
+          <span>Enter Our 3D Planet Universe Below</span>
+          <span class="mt-2 text-xl animate-bounce">↓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT II: 3D ENTER-INSIDE-THE-PLANET MEMORY UNIVERSE (THREE.JS WEBGL)
+       ===================================================================== -->
+  <section
+    id="act2Universe"
+    class="relative min-h-screen w-full py-20 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden"
+  >
+    <div class="relative z-20 max-w-4xl w-full text-center mb-5">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-400/15 border border-indigo-300/35 text-sky-200 text-xs uppercase tracking-[0.22em] mb-3">
+        Act II • NASA Milky Way & Deep-Space Planet Worlds
+      </span>
+      <h2 class="font-celestial text-3xl sm:text-5xl font-bold text-white">
+        3D Universe of Our Memories
+      </h2>
+      <p id="universeSubtitle" class="font-poetic italic text-lg sm:text-xl text-slate-200/85 mt-2">
+        Drag to orbit the Milky Way • Pinch/scroll close or tap any of the 3 Memory Planets to step INSIDE its 360° NASA Nebula Dome
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          data-jump-planet="0"
+          class="planet-jump-btn px-4 py-1.5 rounded-full moonlit-glass hover:border-amber-200/70 text-xs font-semibold text-slate-100 flex items-center gap-1.5 transition active:scale-95"
+        >
+          <span>🌕</span>
+          <span>Planet I: Crescent Pearl Moon</span>
+        </button>
+        <button
+          data-jump-planet="1"
+          class="planet-jump-btn px-4 py-1.5 rounded-full moonlit-glass hover:border-amber-200/70 text-xs font-semibold text-amber-200 flex items-center gap-1.5 transition active:scale-95"
+        >
+          <span>🪐</span>
+          <span>Planet II: Saturn of Our Laughter</span>
+        </button>
+        <button
+          data-jump-planet="2"
+          class="planet-jump-btn px-4 py-1.5 rounded-full moonlit-glass hover:border-amber-200/70 text-xs font-semibold text-pink-200 flex items-center gap-1.5 transition active:scale-95"
+        >
+          <span>🌸</span>
+          <span>Planet III: Rose Aurora Planet</span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="planetViewportWrap"
+      class="relative z-10 w-full max-w-6xl h-[540px] sm:h-[650px] rounded-3xl moonlit-glass overflow-hidden shadow-[0_25px_95px_rgba(0,0,0,0.9)] border border-slate-200/25"
+    >
+      <canvas id="planetUniverseCanvas"></canvas>
+
+      <div id="universeModeHud" class="absolute top-4 left-4 z-20 px-3.5 py-1.5 rounded-full bg-slate-950/75 border border-slate-200/20 text-[11px] text-amber-200 backdrop-blur-md pointer-events-none flex items-center gap-2">
+        <span>🌌</span>
+        <span>Deep Space View • Tap or Zoom Into Any Planet</span>
+      </div>
+
+      <button
+        id="exitPlanetBtn"
+        class="hidden absolute top-4 right-4 z-30 px-4 py-2 rounded-full bg-gradient-to-r from-amber-200 to-sky-200 hover:brightness-110 text-slate-950 text-xs font-bold shadow-xl transition active:scale-95"
+      >
+        ← Exit Planet to Space
+      </button>
+
+      <div id="universeControlHud" class="absolute bottom-4 left-4 z-20 px-3.5 py-1.5 rounded-full bg-slate-950/75 border border-slate-200/20 text-[11px] text-sky-200 backdrop-blur-md pointer-events-none">
+        <span>🤌 Drag to Orbit • Pinch/Zoom Close to Enter Planet • Zoom: <strong id="universeZoomHud">100%</strong></span>
+      </div>
+
+      <!-- 3D-Projected Live Photo & Video Screens Overlay -->
+      <div id="interiorDomScreensOverlay" class="hidden absolute inset-0 z-10 pointer-events-none overflow-hidden" style="perspective: 950px;"></div>
+
+      <div class="absolute bottom-4 right-4 z-20 flex items-center gap-2">
+        <button
+          id="zoomOutPlanetBtn"
+          aria-label="Zoom Out"
+          class="w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-200/25 text-base text-white backdrop-blur-md transition"
+        >
+          −
+        </button>
+        <button
+          id="zoomInPlanetBtn"
+          aria-label="Zoom In"
+          class="w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-200/25 text-base text-white backdrop-blur-md transition"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT III: "WHAT YOU MEAN TO MY LIFE"
+       ===================================================================== -->
+  <section
+    id="act3Meaning"
+    class="relative min-h-screen w-full py-24 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden"
+  >
+    <div class="max-w-5xl w-full">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-200/15 border border-amber-200/35 text-amber-200 text-xs uppercase tracking-[0.22em] mb-3">
+          Act III • Written in the Moonlight
+        </span>
+        <h2 class="font-celestial text-3xl sm:text-5xl font-bold text-white">
+          What You Mean To My Life
+        </h2>
+        <p class="font-poetic italic text-lg sm:text-2xl text-slate-200/80 mt-2">
+          Like the moon guides the ocean tides, your love guides every part of my life
+        </p>
+      </div>
+
+      <div id="meaningPillarsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div class="mt-10 moonlit-glass rounded-3xl p-6 sm:p-8 text-center border border-slate-200/25 relative overflow-hidden">
+        <p class="text-xs uppercase tracking-[0.24em] text-amber-200 mb-2">
+          🌙 Reasons Why You Are My Whole World 🌙
+        </p>
+        <p id="loveReasonDisplay" class="font-poetic italic text-2xl sm:text-3xl text-white min-h-[48px] flex items-center justify-center">
+          “Even on my darkest nights, you are the gentle moonlight that always leads me home.”
+        </p>
+        <button
+          id="nextLoveReasonBtn"
+          class="mt-5 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-200 via-slate-100 to-sky-200 hover:brightness-110 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg transition active:scale-95"
+        >
+          Reveal Another Reason I Love You 🌙
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT IV: 18 LUNAR LIGHTS HEART CONSTELLATION WITH GRAND PIANO NOTES
+       ===================================================================== -->
+  <section
+    id="act4Lights"
+    class="relative min-h-screen w-full py-24 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden"
+  >
+    <div class="max-w-5xl w-full text-center mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-sky-300/15 border border-sky-300/35 text-sky-200 text-xs uppercase tracking-[0.22em] mb-3">
+        Act IV • 18 Piano Lights Constellation
+      </span>
+      <h2 class="font-celestial text-3xl sm:text-5xl font-bold text-white">
+        18 Moonbeams For Your 18th Year
+      </h2>
+      <p class="font-poetic italic text-lg sm:text-xl text-slate-200/85 mt-2">
+        Tap any star in the heart constellation to play its warm grand piano note & reveal its meaning (<span id="litCountBadge" class="text-amber-200 font-semibold not-italic">0 / 18</span>)
+      </p>
+    </div>
+
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 moonlit-glass rounded-3xl p-4 sm:p-6 relative shadow-2xl">
+        <svg id="lunarHeartSvg" viewBox="0 0 500 430" class="w-full h-auto overflow-visible">
+          <polyline
+            id="heartWireLine"
+            fill="none"
+            stroke="rgba(226, 232, 240, 0.28)"
+            stroke-width="1.6"
+            stroke-dasharray="4 4"
+          />
+          <g id="moonRipplesGroup"></g>
+          <g id="lunarLightsGroup"></g>
+        </svg>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200/85 px-2">
+          <span>🎹 18-Note Romantic Piano Melody</span>
+          <button
+            id="playMelodyBtn"
+            class="px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-200 to-sky-200 hover:brightness-110 text-slate-950 font-bold shadow transition active:scale-95"
+          >
+            ▶ Play Our 18-Note Melody
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 moonlit-glass rounded-3xl p-7 sm:p-9 text-center flex flex-col items-center justify-center min-h-[340px] relative overflow-hidden border border-amber-200/35">
+        <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+          <span
+            id="lightIndexPill"
+            class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/35 text-sky-200 text-xs font-semibold uppercase tracking-wider"
+          >
+            Light 01 of 18
+          </span>
+          <span
+            id="lightNoteBadge"
+            class="px-3 py-1 rounded-full bg-amber-200/20 border border-amber-200/45 text-amber-200 text-xs font-bold"
+          >
+            🎹 Note C4 • 261.6 Hz
+          </span>
+        </div>
+
+        <div id="lightEmojiIcon" class="text-4xl mb-3">🌙</div>
+
+        <h3 id="lightNoteTitle" class="font-celestial text-xl sm:text-2xl font-bold text-amber-200 mb-3">
+          Note C4 • The First Spark
+        </h3>
+
+        <p id="lightNoteMessage" class="font-poetic italic text-xl sm:text-2xl text-white/95 leading-relaxed">
+          “Tap any of the 18 stars in the heart constellation to hear its grand piano note and unlock the birthday vow woven into that light.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT V: INTERACTIVE 3-2-1 WISH COUNTDOWN & SPLITTABLE 18TH CAKE
+       ===================================================================== -->
+  <section
+    id="act5Cake"
+    class="relative min-h-screen w-full py-24 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden"
+  >
+    <div class="max-w-3xl w-full text-center mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-amber-200/15 border border-amber-200/35 text-amber-200 text-xs uppercase tracking-[0.22em] mb-3">
+        Act V • 12/12 Midnight Wish & Moon Cake
+      </span>
+      <h2 class="font-celestial text-3xl sm:text-5xl font-bold text-white">
+        Make a Wish & Split Your 18th Cake
+      </h2>
+      <p id="cakeInstructionText" class="font-poetic italic text-lg sm:text-2xl text-slate-200/85 mt-2">
+        Step 1: Start the 3-2-1 wish countdown to blow out your 18th candles 🕯️
+      </p>
+    </div>
+
+    <div class="relative w-full max-w-xl moonlit-glass rounded-3xl p-6 sm:p-10 flex flex-col items-center justify-center shadow-[0_30px_90px_rgba(0,0,0,0.9)] border border-slate-200/25">
+      <div
+        id="wishCountdownBadge"
+        class="h-10 flex items-center justify-center font-celestial text-xl sm:text-3xl font-bold text-amber-200 mb-3"
+      >
+        12 / 12 • Make Your Wish
+      </div>
+
+      <div
+        id="birthdayCakeStage"
+        class="relative w-[300px] sm:w-[350px] h-[270px] flex items-end justify-center select-none touch-none my-2"
+      >
+        <div
+          id="cakeSecretReveal"
+          class="cake-secret-core absolute inset-x-3 bottom-6 z-10 rounded-2xl bg-gradient-to-b from-[#162044] to-[#080d21] border border-amber-200/65 p-4 text-center shadow-[0_0_40px_rgba(147,197,253,0.55)]"
+        >
+          <span class="text-2xl">🌙🎂✨</span>
+          <h4 class="font-celestial text-sm sm:text-base font-bold text-amber-200 mt-1">
+            Happy 18th Birthday, My Love!
+          </h4>
+          <p class="font-poetic italic text-base sm:text-lg text-white/95 mt-1 leading-snug">
+            “Every wish you made tonight belongs to our future. On 12/12 and forever, you are my sun, my moon, and all my stars!”
+          </p>
+        </div>
+
+        <div class="cake-half-left relative z-20 w-1/2 h-full flex flex-col items-end justify-end">
+          <div class="relative mr-5 mb-1 flex flex-col items-center">
+            <div id="flameLeft" class="candle-flame w-4 h-6 rounded-full bg-gradient-to-t from-amber-500 via-amber-200 to-white mb-0.5"></div>
+            <div id="smokeLeft" class="hidden candle-smoke absolute -top-2 left-1/2 w-3 h-3 rounded-full bg-white/50 blur-[2px]"></div>
+            <div class="w-3.5 h-11 rounded-t-md bg-gradient-to-b from-slate-100 to-indigo-300 border-l border-white/50 flex items-center justify-center text-[10px] font-black text-slate-950">
+              1
+            </div>
+          </div>
+
+          <div class="w-[105px] sm:w-[120px] h-[64px] rounded-tl-2xl bg-gradient-to-b from-slate-200 to-indigo-300 border-t-4 border-white/90 relative overflow-hidden shadow-lg">
+            <div class="w-full h-4 bg-white/95 rounded-br-full"></div>
+            <div class="mt-2 px-2 flex justify-around text-xs">🌙 ✨</div>
+          </div>
+
+          <div class="w-[140px] sm:w-[162px] h-[82px] rounded-tl-2xl bg-gradient-to-b from-indigo-500 via-slate-700 to-slate-900 border-t-4 border-amber-200 relative overflow-hidden shadow-xl">
+            <div class="w-full h-4 bg-amber-100/95 rounded-br-full"></div>
+            <p class="mt-3 pr-2 text-right font-celestial text-xs font-bold text-amber-200 tracking-widest">
+              12 /
+            </p>
+          </div>
+
+          <div class="w-[155px] sm:w-[178px] h-3.5 rounded-l-full bg-gradient-to-r from-slate-300 to-amber-100 shadow-md"></div>
+        </div>
+
+        <div class="cake-half-right relative z-20 w-1/2 h-full flex flex-col items-start justify-end">
+          <div class="relative ml-5 mb-1 flex flex-col items-center">
+            <div id="flameRight" class="candle-flame w-4 h-6 rounded-full bg-gradient-to-t from-amber-500 via-amber-200 to-white mb-0.5"></div>
+            <div id="smokeRight" class="hidden candle-smoke absolute -top-2 left-1/2 w-3 h-3 rounded-full bg-white/50 blur-[2px]"></div>
+            <div class="w-3.5 h-11 rounded-t-md bg-gradient-to-b from-slate-100 to-indigo-300 border-r border-white/50 flex items-center justify-center text-[10px] font-black text-slate-950">
+              8
+            </div>
+          </div>
+
+          <div class="w-[105px] sm:w-[120px] h-[64px] rounded-tr-2xl bg-gradient-to-b from-slate-200 to-indigo-300 border-t-4 border-white/90 relative overflow-hidden shadow-lg">
+            <div class="w-full h-4 bg-white/95 rounded-bl-full"></div>
+            <div class="mt-2 px-2 flex justify-around text-xs">✨ 🌙</div>
+          </div>
+
+          <div class="w-[140px] sm:w-[162px] h-[82px] rounded-tr-2xl bg-gradient-to-b from-indigo-500 via-slate-700 to-slate-900 border-t-4 border-amber-200 relative overflow-hidden shadow-xl">
+            <div class="w-full h-4 bg-amber-100/95 rounded-bl-full"></div>
+            <p class="mt-3 pl-2 text-left font-celestial text-xs font-bold text-amber-200 tracking-widest">
+              12
+            </p>
+          </div>
+
+          <div class="w-[155px] sm:w-[178px] h-3.5 rounded-r-full bg-gradient-to-l from-slate-300 to-amber-100 shadow-md"></div>
+        </div>
+
+        <div
+          id="cakeSliceGuide"
+          class="hidden absolute inset-y-4 left-1/2 -translate-x-1/2 z-30 w-1 bg-gradient-to-b from-transparent via-amber-200 to-transparent shadow-[0_0_16px_#fde68a] pointer-events-none animate-pulse"
+        ></div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="startWishCountdownBtn"
+          class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-200 via-slate-100 to-sky-200 hover:brightness-110 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition active:scale-95"
+        >
+          🕯️ Make a 12/12 Wish (3-2-1)
+        </button>
+
+        <button
+          id="splitCakeBtn"
+          class="hidden px-6 py-3 rounded-full bg-gradient-to-r from-indigo-400 to-amber-200 hover:brightness-110 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition active:scale-95"
+        >
+          🔪 Swipe or Tap to Split Cake
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-14 w-full max-w-2xl moonlit-glass rounded-3xl p-7 sm:p-10 text-center border border-slate-200/25">
+      <span class="text-xs uppercase tracking-[0.28em] text-amber-200">
+        🌙 12 / 12 • Forever Yours 🌙
+      </span>
+      <p id="finalLoveLetterText" class="font-poetic italic text-xl sm:text-2xl text-slate-100 leading-relaxed mt-4">
+        “Happy 18th Birthday, my love. Even if I gave you the moon and every star in tonight’s sky, it still wouldn’t equal what you mean to my life. Today on 12/12 and forever, my heart belongs to you.”
+      </p>
+      <p class="mt-5 font-celestial text-sm text-amber-200 tracking-widest">
+        — Yours Under Every Moon ❤️
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FULLSCREEN MEMORY DETAIL MODAL
+       ===================================================================== -->
+  <div
+    id="memoryModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/88 backdrop-blur-xl"
+  >
+    <div class="relative w-full max-w-4xl moonlit-glass rounded-3xl overflow-hidden shadow-2xl border border-amber-200/35 flex flex-col md:flex-row">
+      <button
+        id="closeMemoryModalBtn"
+        aria-label="Close"
+        class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-amber-300 hover:text-slate-950 text-white flex items-center justify-center text-sm border border-white/20 transition"
+      >
+        ✕
+      </button>
+
+      <div class="relative w-full md:w-3/5 bg-black flex items-center justify-center min-h-[290px] sm:min-h-[430px]">
+        <img
+          id="modalRealPhotoEl"
+          src=""
+          alt="Memory"
+          class="hidden w-full h-full max-h-[70vh] object-contain"
+        />
+        <video
+          id="modalRealVideoEl"
+          controls
+          playsinline
+          loop
+          class="hidden w-full h-full max-h-[70vh] object-contain bg-black"
+        ></video>
+        <canvas
+          id="modalDemoMediaCanvas"
+          width="720"
+          height="540"
+          class="w-full h-full max-h-[70vh] object-cover"
+        ></canvas>
+      </div>
+
+      <div class="w-full md:w-2/5 p-6 sm:p-8 flex flex-col justify-between bg-[#090f24]/95">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="modalPlanetBadge" class="inline-block px-3 py-1 rounded-full bg-indigo-400/20 text-sky-200 text-xs font-semibold">
+              🪐 Planet I
+            </span>
+            <span id="modalTypeBadge" class="inline-block px-3 py-1 rounded-full bg-amber-200/15 text-amber-200 text-xs font-semibold">
+              📸 Memory Photo
+            </span>
+          </div>
+
+          <h3 id="modalTitleText" class="font-celestial text-2xl font-bold text-white mb-3">
+            Warm Candlelight Glow
+          </h3>
+          <p id="modalCaptionText" class="font-poetic italic text-xl text-slate-200/95 leading-relaxed">
+            “Every moment with you feels like magic.”
+          </p>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between">
+          <button id="modalPrevBtn" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white transition">
+            ← Prev Memory
+          </button>
+          <span id="modalCounterText" class="text-xs text-slate-300/70">1 / 6</span>
+          <button id="modalNextBtn" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-200 to-sky-200 text-xs text-slate-950 font-bold transition">
+            Next Memory →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: COMPLETE ENGINE WITH 3D NASA PLANETS & LIVE MEDIA SCREENS
+       ===================================================================== -->
+  <script>
+    const MEMORIES_AND_CONFIG = {
+      herName: "My Love",
+      birthdayDate: "12/12",
+      letterText:
+        "“Happy 18th Birthday, my love. Even if I gave you the moon and every star in tonight’s sky, it still wouldn’t equal what you mean to my life. Today on 12/12 and forever, my heart belongs to you.”",
+
+      planets: [
+        {
+          id: 0,
+          name: "Planet I • Crescent Pearl Moon",
+          shortLabel: "Crescent Pearl Moon",
+          style: "moon",
+          primaryColor: "#e2e8f0",
+          secondaryColor: "#64748b",
+          domeTint: "#1e293b",
+          hasRing: false,
+          radius: 1.55,
+          orbitRadius: 7.4,
+          orbitAngle: 0.4,
+          heightOffset: 1.4,
+          memories: [
+            {
+              type: "photo",
+              title: "Warm Candlelight Glow",
+              date: "12 / 12",
+              realSrc: "ph 1.jpeg",
+              
+            },
+            {
+              type: "video",
+              title: "Laughter and Smiles",
+              date: "12 / 12",
+              realSrc: "vd 1.mp4",
+              caption: "If I could replay one moment forever, it would be every laugh and smile we share together."
+            },
+            {
+              type: "photo",
+              title: "Side by Side Forever",
+              date: "12 / 12",
+              realSrc: "ph 2.jpeg",
+              caption: "No matter where we are, being beside you turns every ordinary moment into pure magic."
+            },
+            {
+              type: "video",
+              title: "Midnight Moonbeam",
+              date: "12 / 12",
+              realSrc: "vd 3.mp4",
+              caption: "The softest smile and the sweetest eyes in my entire universe."
+            },
+            {
+              type: "video",
+              title: "12/12 Wishes",
+              date: "12 / 12",
+              realSrc: "vd 2.mp4",
+              caption: "Every wish I make under the 12/12 moon begins and ends with your happiness."
+            },
+            {
+              type: "photo",
+              title: "love you to the moon and back",
+              realSrc: "ph 3.jpeg",
+              caption: "Here’s to stepping into 18 with the brightest smile in the entire universe."
+            }
+          ]
+        },
+        {
+          id: 1,
+          name: "Planet II • Saturn of Our Laughter",
+          shortLabel: "Saturn of Our Laughter",
+          style: "ringed",
+          primaryColor: "#fde68a",
+          secondaryColor: "#b45309",
+          domeTint: "#271c0c",
+          hasRing: true,
+          radius: 1.72,
+          orbitRadius: 12.2,
+          orbitAngle: 2.5,
+          heightOffset: -1.6,
+          memories: [
+            {
+              type: "photo",
+              title: "Laughter and Smiles",
+             
+              date: "12 / 12",
+              theme: "sunset",
+              realSrc: "ph 5.jpeg",
+              caption: "If I could replay one moment forever, it would be every laugh and smile we share together."
+            },
+            {
+              type: "photo",
+              title: "Forever & Always 12/12",
+              date: "12 / 12",
+              theme: "rose",
+              realSrc: "ph 4.jpeg",
+              caption: "Happy 18th Birthday, my love. My heart is yours today, tomorrow, and forever."
+              
+            },
+            {
+              type: "photo",
+              title: "Starlight Serenade",
+              theme: "starlight",
+              realSrc: "ph 6.jpeg",
+              caption: "Every night under the stars reminds me of how lucky I am to have you in my life."
+              
+            },
+            {
+              type: "photo",
+              title: "Moonlit Memories",
+              date: "Always Us",
+              theme: "moon",
+              realSrc: "ph 7.jpeg",
+              caption: "Under the moonlight, I see the reflection of our love."
+            },
+            {
+              type: "photo",
+              title: "Aurora Borealis",
+              date: "12 / 12",
+              theme: "aurora",
+              realSrc: "ph 8.jpeg",
+              caption: "If I could paint the sky for your 18th birthday, it would glow in every color of your kindness."
+         
+            },
+            {
+              type: "photo",
+              title: "My Goddess",
+              date: "12 / 12",
+              theme: "goddess",
+              realSrc: "ph 9.jpeg",
+              caption: "Every word I write for you still feels small compared to how deeply I adore you."
+              
+            }
+          ]
+        },
+        {
+          id: 2,
+          name: "Planet III • Rose Aurora Planet",
+          shortLabel: "Rose Aurora Planet",
+          style: "nebula",
+          primaryColor: "#f472b6",
+          secondaryColor: "#831843",
+          domeTint: "#280d1e",
+          hasRing: false,
+          radius: 1.6,
+          orbitRadius: 16.5,
+          orbitAngle: 4.5,
+          heightOffset: 1.2,
+          memories: [
+            {
+              type: "photo",
+              title: "Midnight Moonbeam",
+              date: "12 / 12",
+              theme: "moon",
+              realSrc: "ph 10.jpeg",
+              caption: "December 12 will always be my favorite night of the year because it brought you into the world."
+            },
+            
+            {
+              type: "photo",
+              title: "My Love",
+              date: "Keepsake",
+              theme: "rose",
+              realSrc: "ph 11.jpeg",
+              caption: "Every word I write for you still feels small compared to how deeply I adore you."
+            },
+            
+            
+            {
+              type: "photo",
+              title: "Two Hearts, One Universe",
+              date: "12 / 12",
+              theme: "starlight",
+              realSrc: "ph 12.jpeg",
+              caption: "Even in a universe full of billions of stars, my eyes will always search only for you."
+            }
+          ]
+        }
+      ],
+
+      meaningPillars: [
+        {
+          icon: "⚓",
+          title: "My Safe Harbor",
+          short: "Peace in every storm",
+          detail: "Whenever life feels overwhelming, just hearing your voice quiets every wave inside me. With you, my heart is always home."
+        },
+        {
+          icon: "🌅",
+          title: "My Brightest Dawn",
+          short: "The reason I wake up smiling",
+          detail: "Before you, days simply passed by. With you, every sunrise feels like a brand-new gift waiting to be shared."
+        },
+        {
+          icon: "🤝",
+          title: "My Best Friend",
+          short: "My partner in every laugh",
+          detail: "Whether we’re laughing over inside jokes or sitting in peaceful silence, there is nobody else I’d ever rather be beside."
+        },
+        {
+          icon: "✨",
+          title: "My Greatest Inspiration",
+          short: "Making me want to be better",
+          detail: "Your kindness, grace, and pure soul inspire me every single day to become the best version of myself for you."
+        },
+        {
+          icon: "🧭",
+          title: "My True North",
+          short: "My favorite direction in life",
+          detail: "No matter where life takes us, as long as my hand is in yours, I know I am heading in the right direction."
+        },
+        {
+          icon: "🌙",
+          title: "My Forever Wish",
+          short: "Every 12/12 and beyond",
+          detail: "If I could have only one wish under tonight’s 12/12 moon, it would be to spend every single birthday of our lives celebrating you."
+        }
+      ],
+
+      loveReasons: [
+        "“Even on my darkest nights, you are the gentle moonlight that always leads me home.”",
+        "“The sound of your laugh is my favorite melody in the entire universe.”",
+        "“You make ordinary days feel like memories I want to keep forever.”",
+        "“Watching you step into 18 with such grace and kindness makes me the luckiest person alive.”",
+        "“In a sky full of billions of stars, my eyes will always search only for you.”"
+      ],
+
+      lunarLights: [
+        {
+          note: "C4",
+          freq: 261.63,
+          delay: 420,
+          title: "Hap- (The First Spark)",
+          meaning: "The moment you entered my life, everything that felt ordinary suddenly turned into starlight. You awakened a warmth in my heart I never knew existed."
+        },
+        {
+          note: "C4#",
+          freq: 277.18,
+          delay: 380,
+          title: "-py (Your Gentle Voice)",
+          meaning: "Even a single word from you has the power to calm my busiest thoughts. Your voice is the sweetest sound I could ever listen to."
+        },
+        {
+          note: "D4",
+          freq: 293.66,
+          delay: 640,
+          title: "Birth- (Pure Kindness)",
+          meaning: "The gentle, selfless way you care for the people around you makes you shine brighter than any constellation in the night sky."
+        },
+        {
+          note: "C4",
+          freq: 261.63,
+          delay: 620,
+          title: "-day (Endless Laughter)",
+          meaning: "With you, even the simplest moments turn into memories I replay with a smile. Your laughter is my favorite song."
+        },
+        {
+          note: "F4",
+          freq: 349.23,
+          delay: 640,
+          title: "to (My Safe Harbor)",
+          meaning: "Around you, I never have to hide or pretend. You accept me completely and make my heart feel effortlessly safe."
+        },
+        {
+          note: "E4",
+          freq: 329.63,
+          delay: 950,
+          title: "You (Midnight Conversations)",
+          meaning: "Those late-night talks where hours feel like seconds are proof that our souls speak the exact same language."
+        },
+        {
+          note: "C4",
+          freq: 261.63,
+          delay: 420,
+          title: "Hap- (Your Quiet Strength)",
+          meaning: "I admire how bravely, gracefully, and resiliently you step forward every day. You inspire me more than words can say."
+        },
+        {
+          note: "D4",
+          freq: 293.66,
+          delay: 380,
+          title: "-py (Little Details)",
+          meaning: "You notice the smallest things nobody else ever sees, turning ordinary days into cherished keepsakes."
+        },
+        {
+          note: "D4#",
+          freq: 311.13,
+          delay: 640,
+          title: "Birth- (My Daily Motivation)",
+          meaning: "Knowing I get to walk beside you pushes me to dream bigger, love deeper, and become a better person every day."
+        },
+        {
+          note: "C4",
+          freq: 261.63,
+          delay: 620,
+          title: "-day (Your Sparkling Eyes)",
+          meaning: "Looking into your eyes feels like stargazing under a clear midnight moon—endless, mesmerizing, and full of wonder."
+        },
+        {
+          note: "G4",
+          freq: 392.00,
+          delay: 640,
+          title: "to (Unmatched Grace)",
+          meaning: "Inside and out, your beauty radiates from a heart that is genuinely pure, warm, and full of light."
+        },
+        {
+          note: "F4",
+          freq: 349.23,
+          delay: 950,
+          title: "You (Our Shared Dreams)",
+          meaning: "Every plan for tomorrow feels brighter because you are right there at the center of every dream I hold."
+        },
+        {
+          note: "C5",
+          freq: 523.25,
+          delay: 540,
+          title: "Hap-py (My Calm Tide)",
+          meaning: "Just as the moon steadies the ocean waves, your love brings balance, clarity, and peace to my entire life."
+        },
+        {
+          note: "A4",
+          freq: 440.00,
+          delay: 620,
+          title: "Birth-day (12/12 Alignment)",
+          meaning: "December 12 will forever be sacred to me—the day the universe was blessed with its most extraordinary soul."
+        },
+        {
+          note: "F4",
+          freq: 349.23,
+          delay: 580,
+          title: "My (Stepping Into 18)",
+          meaning: "Watching you turn 18 fills me with so much pride and joy. May this milestone year bring you every happiness you deserve."
+        },
+        {
+          note: "E4",
+          freq: 329.63,
+          delay: 620,
+          title: "Love (My Best Friend)",
+          meaning: "You are my partner, my confidante, and my greatest blessing—the person I want to share every high and low with."
+        },
+        {
+          note: "D4",
+          freq: 293.66,
+          delay: 850,
+          title: "I... (Boundless Devotion)",
+          meaning: "With every passing sunrise and moonrise, my love for you only grows deeper, stronger, and more certain."
+        },
+        {
+          note: "A4# / Bb4",
+          freq: 466.16,
+          delay: 900,
+          title: "Love You ❤️ (Happy 18th!)",
+          meaning: "All eighteen lights shine for you tonight. Happy 18th Birthday on 12/12—I love you with all my heart, now and forever! 🌙❤️"
+        }
+      ]
+    };
+
+    document.getElementById("finalLoveLetterText").textContent = MEMORIES_AND_CONFIG.letterText;
+
+    /**
+     * =========================================================================
+     * 1. WARM MULTI-HARMONIC GRAND PIANO SYNTHESIZER (WEB AUDIO API)
+     * =========================================================================
+     */
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+      window.addEventListener(evt, ensureAudioContext, { once: true, passive: true });
+    });
+
+    function playGrandPianoNote(freq, duration = 2.4, velocity = 0.28) {
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.exponentialRampToValueAtTime(velocity, now + 0.014);
+      masterGain.gain.exponentialRampToValueAtTime(velocity * 0.42, now + 0.35);
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(2800, now);
+      filter.frequency.exponentialRampToValueAtTime(650, now + duration * 0.85);
+
+      const delay = audioCtx.createDelay();
+      delay.delayTime.value = 0.19;
+      const delayFeedback = audioCtx.createGain();
+      delayFeedback.gain.value = 0.24;
+      delay.connect(delayFeedback);
+      delayFeedback.connect(delay);
+
+      filter.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      masterGain.connect(delay);
+      delay.connect(audioCtx.destination);
+
+      const partials = [
+        { ratio: 1, type: "triangle", gain: 1.0 },
+        { ratio: 2, type: "sine", gain: 0.45 },
+        { ratio: 3, type: "sine", gain: 0.18 },
+        { ratio: 4, type: "sine", gain: 0.08 }
+      ];
+
+      partials.forEach((p) => {
+        const osc = audioCtx.createOscillator();
+        const pGain = audioCtx.createGain();
+        osc.type = p.type;
+        osc.frequency.setValueAtTime(freq * p.ratio, now);
+        pGain.gain.setValueAtTime(p.gain, now);
+        pGain.gain.exponentialRampToValueAtTime(0.0001, now + duration / (1 + (p.ratio - 1) * 0.35));
+        osc.connect(pGain);
+        pGain.connect(filter);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      });
+    }
+
+    function playCelebratoryChimeChord() {
+      const chord = [261.63, 329.63, 392.0, 493.88, 523.25];
+      chord.forEach((f, idx) => {
+        setTimeout(() => playGrandPianoNote(f, 2.6, 0.2), idx * 95);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 2. FULL-SCREEN SHOOTING STARS & SUPERNOVA PARTICLE CANVAS
+     * =========================================================================
+     */
+    const fxCanvas = document.createElement("canvas");
+    fxCanvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;";
+    document.body.appendChild(fxCanvas);
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFxCanvas);
+    resizeFxCanvas();
+
+    class ShootingStar {
+      constructor(initial = false) {
+        this.reset(initial);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * fxCanvas.width * 1.25;
+        this.y = initial ? Math.random() * fxCanvas.height : -30 - Math.random() * 200;
+        this.len = 70 + Math.random() * 110;
+        this.speed = 6 + Math.random() * 7;
+        this.angle = Math.PI * 0.72;
+        this.alpha = 0.35 + Math.random() * 0.55;
+        this.gold = Math.random() > 0.5;
+      }
+      update() {
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+        if (this.x < -160 || this.y > fxCanvas.height + 160) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        const tx = this.x - Math.cos(this.angle) * this.len;
+        const ty = this.y - Math.sin(this.angle) * this.len;
+        fxCtx.save();
+        const grad = fxCtx.createLinearGradient(this.x, this.y, tx, ty);
+        grad.addColorStop(0, this.gold ? `rgba(253,230,138,${this.alpha})` : `rgba(186,230,253,${this.alpha})`);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        fxCtx.strokeStyle = grad;
+        fxCtx.lineWidth = 1.6;
+        fxCtx.beginPath();
+        fxCtx.moveTo(this.x, this.y);
+        fxCtx.lineTo(tx, ty);
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+    }
+
+    const shootingStars = Array.from({ length: 15 }, () => new ShootingStar(true));
+    const burstParticles = [];
+    const supernovaRays = [];
+
+    function spawnSupernovaStarburst(cx, cy) {
+      for (let r = 0; r < 3; r++) {
+        setTimeout(() => {
+          const ring = document.createElement("div");
+          ring.className = "supernova-ring";
+          ring.style.left = `${cx}px`;
+          ring.style.top = `${cy}px`;
+          ring.style.borderColor = r === 1 ? "#93c5fd" : "#fde68a";
+          document.body.appendChild(ring);
+          setTimeout(() => ring.remove(), 1200);
+        }, r * 140);
+      }
+
+      const rayCount = 32;
+      for (let i = 0; i < rayCount; i++) {
+        const angle = (Math.PI * 2 * i) / rayCount + (Math.random() - 0.5) * 0.08;
+        supernovaRays.push({
+          x: cx,
+          y: cy,
+          angle,
+          len: 30 + Math.random() * 50,
+          maxLen: Math.max(window.innerWidth, window.innerHeight) * (0.45 + Math.random() * 0.35),
+          speed: 24 + Math.random() * 18,
+          life: 1,
+          decay: 0.018 + Math.random() * 0.01,
+          color: i % 3 === 0 ? "#fde68a" : i % 3 === 1 ? "#ffffff" : "#93c5fd"
+        });
+      }
+
+      spawnFireworkBurst(cx, cy, 110);
+    }
+
+    function spawnFireworkBurst(cx, cy, count = 55) {
+      const palette = ["#fde68a", "#e2e8f0", "#93c5fd", "#f472b6", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2 + Math.random() * 8.5;
+        burstParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.014,
+          size: 1.8 + Math.random() * 2.8,
+          color: palette[i % palette.length]
+        });
+      }
+    }
+
+    function renderFxOverlay() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      for (const star of shootingStars) {
+        star.update();
+        star.draw();
+      }
+
+      for (let i = supernovaRays.length - 1; i >= 0; i--) {
+        const ray = supernovaRays[i];
+        ray.len = Math.min(ray.maxLen, ray.len + ray.speed);
+        ray.life -= ray.decay;
+        if (ray.life <= 0) {
+          supernovaRays.splice(i, 1);
+          continue;
+        }
+        const ex = ray.x + Math.cos(ray.angle) * ray.len;
+        const ey = ray.y + Math.sin(ray.angle) * ray.len;
+        fxCtx.save();
+        fxCtx.globalAlpha = ray.life * 0.85;
+        const rGrad = fxCtx.createLinearGradient(ray.x, ray.y, ex, ey);
+        rGrad.addColorStop(0, "#ffffff");
+        rGrad.addColorStop(0.4, ray.color);
+        rGrad.addColorStop(1, "rgba(255,255,255,0)");
+        fxCtx.strokeStyle = rGrad;
+        fxCtx.lineWidth = 2.6 * ray.life;
+        fxCtx.beginPath();
+        fxCtx.moveTo(ray.x, ray.y);
+        fxCtx.lineTo(ex, ey);
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(renderFxOverlay);
+    }
+    renderFxOverlay();
+
+    /**
+     * =========================================================================
+     * 3. ACT I: STRICTLY CENTERED '17' -> '18' LUNAR PORTAL + SUPERNOVA BURST
+     * =========================================================================
+     */
+    let turnedEighteen = false;
+    let transformingNow = false;
+    const ageTransformBtn = document.getElementById("ageTransformBtn");
+    const ageDisplayNumber = document.getElementById("ageDisplayNumber");
+
+    ageTransformBtn.addEventListener("click", () => {
+      if (transformingNow) return;
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.5;
+
+      playCelebratoryChimeChord();
+
+      if (!turnedEighteen) {
+        transformingNow = true;
+        ageDisplayNumber.classList.remove("glow-17");
+        ageDisplayNumber.classList.add("animate-17-implode");
+
+        setTimeout(() => {
+          spawnSupernovaStarburst(cx, cy);
+          setTimeout(() => spawnFireworkBurst(cx - 140, cy - 95, 52), 200);
+          setTimeout(() => spawnFireworkBurst(cx + 140, cy - 95, 52), 340);
+
+          turnedEighteen = true;
+          transformingNow = false;
+          ageDisplayNumber.textContent = "18";
+          ageDisplayNumber.classList.remove("animate-17-implode", "text-slate-100");
+          ageDisplayNumber.classList.add(
+            "animate-18-reveal",
+            "bg-gradient-to-r",
+            "from-amber-200",
+            "via-slate-100",
+            "to-sky-200",
+            "bg-clip-text",
+            "text-transparent"
+          );
+
+          document.getElementById("medallionTopTag").textContent = "12 / 12 • MOONLIT";
+          document.getElementById("medallionBottomTag").textContent = "Happy 18th Birthday! 🌙";
+          document.getElementById("medallionBottomTag").classList.remove("animate-pulse");
+
+          document.getElementById("heroHeadline").innerHTML = `
+            Happy 18th Birthday,<br />
+            <span class="bg-gradient-to-r from-amber-200 via-slate-100 to-sky-200 bg-clip-text text-transparent">
+              ${MEMORIES_AND_CONFIG.herName} 🌙
+            </span>
+          `;
+          document.getElementById("heroPoeticLine").textContent =
+            "“Welcome to 18 on 12/12, my love. Tonight, the moon and every shooting star celebrate the day you were born.”";
+
+          const scrollCue = document.getElementById("scrollDownIndicator");
+          scrollCue.classList.remove("hidden");
+          scrollCue.classList.add("flex");
+        }, 380);
+      } else {
+        spawnSupernovaStarburst(cx, cy);
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 4. ARTWORK & SAFE LOCAL MEDIA URL HELPERS
+     * =========================================================================
+     */
+    function renderMemoryArtworkFrame(ctx, w, h, mem, tick = 0) {
+      ctx.save();
+      const palettes = {
+        sunset: ["#1e1b4b", "#831843", "#f59e0b"],
+        starlight: ["#040714", "#1e3a8a", "#93c5fd"],
+        rose: ["#1f091d", "#9d174d", "#f472b6"],
+        moon: ["#090e26", "#334155", "#e2e8f0"],
+        aurora: ["#041f1e", "#065f46", "#34d399"],
+        rain: ["#0f172a", "#1e293b", "#7dd3fc"]
+      };
+      const pal = palettes[mem.theme] || palettes.moon;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, pal[0]);
+      grad.addColorStop(0.55, pal[1]);
+      grad.addColorStop(1, pal[2]);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const orbX = w * 0.72 + Math.sin(tick * 0.02) * 14;
+      const orbY = h * 0.28 + Math.cos(tick * 0.02) * 10;
+      const orbGrad = ctx.createRadialGradient(orbX, orbY, 4, orbX, orbY, w * 0.22);
+      orbGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+      orbGrad.addColorStop(0.4, "rgba(253, 230, 138, 0.45)");
+      orbGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(orbX, orbY, w * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let i = 0; i < 28; i++) {
+        const sx = (i * 97 + tick * 0.3) % w;
+        const sy = (i * 53) % (h * 0.7);
+        const r = i % 3 === 0 ? 2.2 : 1.3;
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.7)";
+      ctx.lineWidth = Math.max(3, w * 0.008);
+      ctx.strokeRect(8, 8, w - 16, h - 16);
+
+      const bottomShade = ctx.createLinearGradient(0, h * 0.58, 0, h);
+      bottomShade.addColorStop(0, "rgba(4,7,20,0)");
+      bottomShade.addColorStop(1, "rgba(4,7,20,0.92)");
+      ctx.fillStyle = bottomShade;
+      ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = `italic bold ${Math.round(w * 0.048)}px 'Cormorant Garamond', serif`;
+      ctx.fillText(`“${mem.title}”`, 24, h - 42);
+
+      ctx.fillStyle = "rgba(226, 232, 240, 0.85)";
+      ctx.font = `500 ${Math.round(w * 0.022)}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillText("Tap screen to expand memory • 12/12 Universe", 24, h - 18);
+      ctx.restore();
+    }
+
+    function resolveSafeMediaUrl(rawPath) {
+      if (!rawPath) return "";
+      if (/^(https?:|data:|blob:)/i.test(rawPath)) return rawPath;
+      return encodeURI(rawPath);
+    }
+
+    /**
+     * =========================================================================
+     * 5. ACT II: 3D ENTER-INSIDE-THE-PLANET MEMORY UNIVERSE (THREE.JS WEBGL)
+     * =========================================================================
+     */
+    const planetCanvas = document.getElementById("planetUniverseCanvas");
+    const planetWrap = document.getElementById("planetViewportWrap");
+    const universeZoomHud = document.getElementById("universeZoomHud");
+    const universeModeHud = document.getElementById("universeModeHud");
+    const universeControlHud = document.getElementById("universeControlHud");
+    const exitPlanetBtn = document.getElementById("exitPlanetBtn");
+    const interiorDomOverlay = document.getElementById("interiorDomScreensOverlay");
+    const interiorDomCards = [];
+
+    let scene, camera, renderer, outerSpaceGroup, interiorDomeGroup;
+    const heroPlanetMeshes = [];
+    const interiorScreenMeshes = [];
+
+    let universeMode = "space";
+    let activePlanetIndex = 0;
+
+    let spaceYaw = 0.25;
+    let spacePitch = 0.18;
+    let targetSpaceDist = 23;
+    let currentSpaceDist = 23;
+
+    let insideYaw = 0;
+    let insidePitch = 0;
+    let insideFov = 72;
+
+    function createPlanetSurfaceTexture(primaryHex, secondaryHex, style) {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, secondaryHex);
+      grad.addColorStop(0.5, primaryHex);
+      grad.addColorStop(1, secondaryHex);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 256);
+
+      if (style === "moon") {
+        for (let i = 0; i < 42; i++) {
+          const cx = (i * 73) % 512;
+          const cy = (i * 41) % 256;
+          const cr = 5 + (i % 16);
+          ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        for (let y = 0; y < 256; y += 10) {
+          ctx.fillStyle = y % 20 === 0 ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)";
+          ctx.fillRect(0, y, 512, 5);
+        }
+      }
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createNasaMilkyWayPanoramaTexture(variant = "outer") {
+      const c = document.createElement("canvas");
+      c.width = 2048;
+      c.height = 1024;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#010207";
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      const palettes = {
+        outer: { core: "#fff7ed", mid: "#93c5fd", outer: "#4f46e5", nebula: "#c084fc" },
+        moon: { core: "#f8fafc", mid: "#7dd3fc", outer: "#1d4ed8", nebula: "#818cf8" },
+        ringed: { core: "#fef3c7", mid: "#fbbf24", outer: "#9a3412", nebula: "#f472b6" },
+        nebula: { core: "#fce7f3", mid: "#f472b6", outer: "#701a75", nebula: "#38bdf8" }
+      };
+      const pal = palettes[variant] || palettes.outer;
+
+      for (let i = 0; i < 14; i++) {
+        const nx = (i * 197 + 120) % 2048;
+        const ny = 512 + Math.sin(i * 0.85) * 140;
+        const nr = 180 + (i % 5) * 55;
+        const nGrad = ctx.createRadialGradient(nx, ny, 8, nx, ny, nr);
+        nGrad.addColorStop(0, pal.nebula + "38");
+        nGrad.addColorStop(0.55, pal.outer + "22");
+        nGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = nGrad;
+        ctx.beginPath();
+        ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let x = 0; x < 2048; x += 12) {
+        const bandY = 512 + Math.sin((x / 2048) * Math.PI * 2) * 115;
+        const bandH = 145 + Math.cos((x / 2048) * Math.PI * 4) * 40;
+        const bGrad = ctx.createLinearGradient(0, bandY - bandH, 0, bandY + bandH);
+        bGrad.addColorStop(0, "rgba(0,0,0,0)");
+        bGrad.addColorStop(0.3, pal.outer + "30");
+        bGrad.addColorStop(0.46, pal.mid + "55");
+        bGrad.addColorStop(0.5, pal.core + "88");
+        bGrad.addColorStop(0.54, pal.mid + "55");
+        bGrad.addColorStop(0.7, pal.outer + "30");
+        bGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bGrad;
+        ctx.fillRect(x, bandY - bandH, 14, bandH * 2);
+      }
+
+      for (let i = 0; i < 95; i++) {
+        const dx = (i * 29) % 2048;
+        const dy = 512 + Math.sin((dx / 2048) * Math.PI * 2) * 115 + ((i % 7) - 3) * 11;
+        const dw = 24 + (i % 5) * 16;
+        const dh = 8 + (i % 4) * 5;
+        ctx.fillStyle = "rgba(1, 2, 6, 0.58)";
+        ctx.beginPath();
+        ctx.ellipse(dx, dy, dw, dh, (i % 5) * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const starColors = ["#ffffff", "#e0f2fe", "#fef3c7", "#fbcfe8", "#bae6fd"];
+      for (let i = 0; i < 4200; i++) {
+        const sx = Math.random() * 2048;
+        const inBand = Math.random() < 0.65;
+        const bandCenter = 512 + Math.sin((sx / 2048) * Math.PI * 2) * 115;
+        const sy = inBand
+          ? bandCenter + (Math.random() - 0.5) * 260
+          : Math.random() * 1024;
+        const radius = inBand ? 0.55 + Math.random() * 1.15 : 0.65 + Math.random() * 1.4;
+        ctx.fillStyle = starColors[i % starColors.length];
+        ctx.globalAlpha = 0.35 + Math.random() * 0.65;
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      for (let i = 0; i < 42; i++) {
+        const bx = (i * 173 + 60) % 2048;
+        const by = (i * 97 + 40) % 1024;
+        const spikeLen = 10 + (i % 4) * 6;
+        const col = starColors[i % starColors.length];
+
+        const halo = ctx.createRadialGradient(bx, by, 0, bx, by, spikeLen * 0.85);
+        halo.addColorStop(0, "#ffffff");
+        halo.addColorStop(0.35, col + "aa");
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(bx, by, spikeLen * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(bx - spikeLen, by);
+        ctx.lineTo(bx + spikeLen, by);
+        ctx.moveTo(bx, by - spikeLen);
+        ctx.lineTo(bx, by + spikeLen);
+        ctx.stroke();
+      }
+
+      return new THREE.CanvasTexture(c);
+    }
+
+    const nasaPanoramaTextures = {
+      outer: createNasaMilkyWayPanoramaTexture("outer"),
+      moon: createNasaMilkyWayPanoramaTexture("moon"),
+      ringed: createNasaMilkyWayPanoramaTexture("ringed"),
+      nebula: createNasaMilkyWayPanoramaTexture("nebula")
+    };
+
+    function createPlanetLabelSprite(text) {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 96;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "rgba(6, 10, 26, 0.84)";
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.68)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(24, 16, 464, 64, 32);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 24px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(text, 256, 56);
+
+      const tex = new THREE.CanvasTexture(c);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(4.6, 0.86, 1);
+      return sprite;
+    }
+
+    function initThreePlanetUniverse() {
+      const width = planetWrap.clientWidth;
+      const height = planetWrap.clientHeight;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+      camera.position.set(0, 4, currentSpaceDist);
+
+      renderer = new THREE.WebGLRenderer({ canvas: planetCanvas, antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
+      const sunLight = new THREE.PointLight(0xfef3c7, 2.3, 140);
+      sunLight.position.set(0, 0, 0);
+      scene.add(sunLight);
+
+      const spaceSkyDome = new THREE.Mesh(
+        new THREE.SphereGeometry(180, 48, 32),
+        new THREE.MeshBasicMaterial({
+          map: nasaPanoramaTextures.outer,
+          side: THREE.BackSide
+        })
+      );
+      scene.add(spaceSkyDome);
+
+      outerSpaceGroup = new THREE.Group();
+      scene.add(outerSpaceGroup);
+
+      const starGeo = new THREE.BufferGeometry();
+      const starCount = 1200;
+      const starPositions = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount * 3; i++) {
+        starPositions[i] = (Math.random() - 0.5) * 160;
+      }
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+      outerSpaceGroup.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.25 })));
+
+      const coreSun = new THREE.Mesh(
+        new THREE.SphereGeometry(2.1, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfde68a })
+      );
+      const coreHalo = new THREE.Mesh(
+        new THREE.SphereGeometry(2.75, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.22 })
+      );
+      outerSpaceGroup.add(coreSun);
+      outerSpaceGroup.add(coreHalo);
+
+      MEMORIES_AND_CONFIG.planets.forEach((pData, idx) => {
+        const orbitRing = new THREE.Mesh(
+          new THREE.RingGeometry(pData.orbitRadius - 0.03, pData.orbitRadius + 0.03, 96),
+          new THREE.MeshBasicMaterial({ color: 0x93c5fd, side: THREE.DoubleSide, transparent: true, opacity: 0.2 })
+        );
+        orbitRing.rotation.x = Math.PI / 2;
+        orbitRing.position.y = pData.heightOffset;
+        outerSpaceGroup.add(orbitRing);
+
+        const tex = createPlanetSurfaceTexture(pData.primaryColor, pData.secondaryColor, pData.style);
+        const planetMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(pData.radius, 36, 36),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.15 })
+        );
+
+        planetMesh.position.set(
+          Math.cos(pData.orbitAngle) * pData.orbitRadius,
+          pData.heightOffset,
+          Math.sin(pData.orbitAngle) * pData.orbitRadius
+        );
+        planetMesh.userData = {
+          planetIndex: idx,
+          angle: pData.orbitAngle,
+          orbitRadius: pData.orbitRadius,
+          orbitSpeed: 0.0028 - idx * 0.0005
+        };
+
+        if (pData.hasRing) {
+          const saturnRing = new THREE.Mesh(
+            new THREE.RingGeometry(pData.radius * 1.35, pData.radius * 2.15, 64),
+            new THREE.MeshBasicMaterial({
+              color: 0xfde68a,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.55
+            })
+          );
+          saturnRing.rotation.x = Math.PI / 2.4;
+          planetMesh.add(saturnRing);
+        }
+
+        const labelSprite = createPlanetLabelSprite(`Enter ${pData.shortLabel} →`);
+        labelSprite.position.set(0, pData.radius + 0.85, 0);
+        planetMesh.add(labelSprite);
+
+        outerSpaceGroup.add(planetMesh);
+        heroPlanetMeshes.push(planetMesh);
+      });
+
+      interiorDomeGroup = new THREE.Group();
+      interiorDomeGroup.visible = false;
+      scene.add(interiorDomeGroup);
+
+      const domeShell = new THREE.Mesh(
+        new THREE.SphereGeometry(28, 48, 32),
+        new THREE.MeshBasicMaterial({
+          map: nasaPanoramaTextures.moon,
+          side: THREE.BackSide
+        })
+      );
+      interiorDomeGroup.add(domeShell);
+      interiorDomeGroup.userData.domeShell = domeShell;
+
+      const domeStarGeo = new THREE.BufferGeometry();
+      const domeStarPos = new Float32Array(700 * 3);
+      for (let i = 0; i < 700 * 3; i++) {
+        domeStarPos[i] = (Math.random() - 0.5) * 48;
+      }
+      domeStarGeo.setAttribute("position", new THREE.BufferAttribute(domeStarPos, 3));
+      interiorDomeGroup.add(
+        new THREE.Points(domeStarGeo, new THREE.PointsMaterial({ color: 0xfef3c7, size: 0.16 }))
+      );
+
+      const screenCount = 6;
+      const domeRadius = 11.5;
+      const arcAngle = (Math.PI * 2) / screenCount;
+
+      for (let i = 0; i < screenCount; i++) {
+        const thetaCenter = i * arcAngle;
+
+        const cylGeo = new THREE.CylinderGeometry(
+          domeRadius,
+          domeRadius,
+          6.8,
+          32,
+          1,
+          true,
+          thetaCenter - arcAngle * 0.36,
+          arcAngle * 0.72
+        );
+        cylGeo.scale(-1, 1, 1);
+
+        const cylMat = new THREE.MeshBasicMaterial({
+          color: 0x0f172a,
+          transparent: true,
+          opacity: 0.25,
+          side: THREE.DoubleSide
+        });
+
+        const screenMesh = new THREE.Mesh(cylGeo, cylMat);
+        screenMesh.position.y = i % 2 === 0 ? 0.45 : -0.45;
+        screenMesh.userData = { memorySlot: i, thetaCenter, domeRadius };
+
+        interiorDomeGroup.add(screenMesh);
+        interiorScreenMeshes.push(screenMesh);
+      }
+    }
+
+    initThreePlanetUniverse();
+
+    function buildInteriorDomScreens(planetIndex) {
+      interiorDomOverlay.innerHTML = "";
+      interiorDomCards.length = 0;
+      const planetData = MEMORIES_AND_CONFIG.planets[planetIndex];
+      if (!planetData) return;
+
+      planetData.memories.forEach((mem, slotIdx) => {
+        const card = document.createElement("div");
+        card.className =
+          "pointer-events-auto cursor-pointer rounded-2xl overflow-hidden border-2 border-amber-200/75 bg-slate-950/90 shadow-[0_18px_50px_rgba(0,0,0,0.85)] transition-shadow hover:shadow-[0_0_32px_rgba(253,230,138,0.75)] flex flex-col";
+        card.style.cssText =
+          "position:absolute;left:50%;top:50%;width:240px;height:185px;transform-style:preserve-3d;will-change:transform,opacity;";
+
+        const safeSrc = resolveSafeMediaUrl(mem.realSrc);
+        if (mem.type === "video" && safeSrc) {
+          const vid = document.createElement("video");
+          vid.src = safeSrc;
+          vid.muted = true;
+          vid.loop = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.className = "w-full h-full object-cover";
+          vid.addEventListener("loadeddata", () => vid.play().catch(() => {}));
+          card.appendChild(vid);
+        } else if (safeSrc) {
+          const img = document.createElement("img");
+          img.src = safeSrc;
+          img.alt = mem.title;
+          img.className = "w-full h-full object-cover";
+          card.appendChild(img);
+        }
+
+        const captionBar = document.createElement("div");
+        captionBar.className =
+          "absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent text-left";
+        captionBar.innerHTML = `
+          <p class="font-poetic italic font-bold text-amber-200 text-sm leading-tight truncate">“${mem.title}”</p>
+          <p class="text-[10px] text-slate-200/80">${mem.type === "video" ? "🎬 Playing Video • Tap to Expand" : "📸 Tap to Expand"}</p>
+        `;
+        card.appendChild(captionBar);
+
+        card.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openMemoryLightbox(planetIndex, slotIdx);
+        });
+
+        interiorDomOverlay.appendChild(card);
+        interiorDomCards.push({ el: card, slotIdx });
+      });
+    }
+
+    function updateInteriorDomScreensProjection() {
+      if (universeMode !== "inside" || interiorDomCards.length === 0) return;
+      const vpW = planetWrap.clientWidth;
+      const vpH = planetWrap.clientHeight;
+      const scaleFactor = Math.min(1.15, Math.max(0.68, vpW / 900));
+
+      interiorDomCards.forEach(({ el, slotIdx }) => {
+        const mesh = interiorScreenMeshes[slotIdx];
+        if (!mesh) return;
+        const { thetaCenter, domeRadius } = mesh.userData;
+
+        const wx = Math.sin(thetaCenter) * domeRadius;
+        const wy = mesh.position.y;
+        const wz = Math.cos(thetaCenter) * domeRadius;
+        const worldPos = new THREE.Vector3(wx, wy, wz);
+
+        const camDir = new THREE.Vector3();
+        camera.getWorldDirection(camDir);
+        const toScreen = worldPos.clone().sub(camera.position).normalize();
+        const dot = camDir.dot(toScreen);
+
+        if (dot <= 0.15) {
+          el.style.opacity = "0";
+          el.style.pointerEvents = "none";
+          return;
+        }
+
+        const projected = worldPos.clone().project(camera);
+        const sx = projected.x * 0.5 * vpW;
+        const sy = -projected.y * 0.5 * vpH;
+        const yawDeg = Math.max(-55, Math.min(55, -projected.x * 42));
+
+        el.style.opacity = String(Math.min(1, (dot - 0.15) * 2.2));
+        el.style.pointerEvents = "auto";
+        el.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px), 0px) scale(${scaleFactor.toFixed(2)}) rotateY(${yawDeg.toFixed(1)}deg)`;
+      });
+    }
+
+    function enterInsidePlanet(planetIndex) {
+      activePlanetIndex = planetIndex;
+      const planetData = MEMORIES_AND_CONFIG.planets[planetIndex];
+      if (!planetData) return;
+
+      universeMode = "inside";
+      outerSpaceGroup.visible = false;
+      interiorDomeGroup.visible = true;
+      interiorDomOverlay.classList.remove("hidden");
+      buildInteriorDomScreens(planetIndex);
+
+      const texKey = planetData.style || "moon";
+      interiorDomeGroup.userData.domeShell.material.map = nasaPanoramaTextures[texKey] || nasaPanoramaTextures.outer;
+      interiorDomeGroup.userData.domeShell.material.needsUpdate = true;
+
+      insideYaw = 0;
+      insidePitch = 0;
+      insideFov = 72;
+      camera.fov = insideFov;
+      camera.updateProjectionMatrix();
+      camera.position.set(0, 0, 0.01);
+
+      universeModeHud.innerHTML = `<span>🪐</span><span>INSIDE: <strong>${planetData.name}</strong> (360° NASA Milky Way Dome)</span>`;
+      universeControlHud.innerHTML = `<span>👀 Drag 360° to Explore the Milky Way Inside • Tap Any Curved Screen to Open</span>`;
+      exitPlanetBtn.classList.remove("hidden");
+
+      playGrandPianoNote(392.0, 1.8, 0.16);
+      setTimeout(() => playGrandPianoNote(493.88, 2.0, 0.16), 90);
+    }
+
+    function exitPlanetToSpace() {
+      universeMode = "space";
+      interiorDomeGroup.visible = false;
+      interiorDomOverlay.classList.add("hidden");
+      interiorDomOverlay.innerHTML = "";
+      interiorDomCards.length = 0;
+      outerSpaceGroup.visible = true;
+
+      targetSpaceDist = 22;
+      currentSpaceDist = 22;
+      camera.fov = 60;
+      camera.updateProjectionMatrix();
+
+      universeModeHud.innerHTML = `<span>🌌</span><span>Deep Space View • Tap or Zoom Into Any Planet</span>`;
+      universeControlHud.innerHTML = `<span>🤌 Drag to Orbit • Pinch/Zoom Close to Enter Planet • Zoom: <strong id="universeZoomHud">100%</strong></span>`;
+      exitPlanetBtn.classList.add("hidden");
+    }
+
+    exitPlanetBtn.addEventListener("click", exitPlanetToSpace);
+
+    document.querySelectorAll(".planet-jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-jump-planet"), 10);
+        enterInsidePlanet(idx);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (!renderer || !camera) return;
+      const width = planetWrap.clientWidth;
+      const height = planetWrap.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    });
+
+    const universePointers = new Map();
+    let prevPinchDist = null;
+    let prevSinglePt = null;
+    let pointerDownPos = null;
+
+    planetCanvas.addEventListener("pointerdown", (e) => {
+      planetCanvas.setPointerCapture(e.pointerId);
+      universePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+
+      if (universePointers.size === 2) {
+        const pts = Array.from(universePointers.values());
+        prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      } else if (universePointers.size === 1) {
+        prevSinglePt = { x: e.clientX, y: e.clientY };
+      }
+    });
+
+    planetCanvas.addEventListener("pointermove", (e) => {
+      if (!universePointers.has(e.pointerId)) return;
+      universePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (universePointers.size === 2) {
+        const pts = Array.from(universePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        if (prevPinchDist && prevPinchDist > 0) {
+          const ratio = prevPinchDist / dist;
+          if (universeMode === "space") {
+            targetSpaceDist = Math.max(5.5, Math.min(36, targetSpaceDist * ratio));
+            checkAutoEnterClosestPlanet();
+          } else {
+            insideFov = Math.max(42, Math.min(92, insideFov * ratio));
+            camera.fov = insideFov;
+            camera.updateProjectionMatrix();
+          }
+        }
+        prevPinchDist = dist;
+      } else if (universePointers.size === 1 && prevSinglePt) {
+        const dx = e.clientX - prevSinglePt.x;
+        const dy = e.clientY - prevSinglePt.y;
+
+        if (universeMode === "space") {
+          spaceYaw -= dx * 0.0065;
+          spacePitch = Math.max(-1.05, Math.min(1.05, spacePitch + dy * 0.0055));
+        } else {
+          insideYaw += dx * 0.0055;
+          insidePitch = Math.max(-0.55, Math.min(0.55, insidePitch + dy * 0.0045));
+        }
+        prevSinglePt = { x: e.clientX, y: e.clientY };
+      }
+    });
+
+    function checkAutoEnterClosestPlanet() {
+      if (universeMode === "space" && targetSpaceDist <= 8.2) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        heroPlanetMeshes.forEach((mesh, idx) => {
+          const d = camera.position.distanceTo(mesh.position);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = idx;
+          }
+        });
+        enterInsidePlanet(bestIdx);
+      }
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+
+    function handleUniverseTap(clientX, clientY) {
+      const rect = planetCanvas.getBoundingClientRect();
+      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+
+      if (universeMode === "space") {
+        const hits = raycaster.intersectObjects(heroPlanetMeshes, true);
+        if (hits.length > 0) {
+          let obj = hits[0].object;
+          while (obj && obj.userData.planetIndex === undefined) {
+            obj = obj.parent;
+          }
+          if (obj && obj.userData.planetIndex !== undefined) {
+            enterInsidePlanet(obj.userData.planetIndex);
+          }
+        }
+      } else {
+        const hits = raycaster.intersectObjects(interiorScreenMeshes, false);
+        if (hits.length > 0) {
+          const slot = hits[0].object.userData.memorySlot;
+          if (slot !== undefined) {
+            openMemoryLightbox(activePlanetIndex, slot);
+          }
+        }
+      }
+    }
+
+    planetCanvas.addEventListener("pointerup", (e) => {
+      if (pointerDownPos && universePointers.size === 1) {
+        const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (moved < 9) {
+          handleUniverseTap(e.clientX, e.clientY);
+        }
+      }
+      universePointers.delete(e.pointerId);
+      if (universePointers.size < 2) prevPinchDist = null;
+      if (universePointers.size === 1) {
+        const rem = Array.from(universePointers.values())[0];
+        prevSinglePt = { x: rem.x, y: rem.y };
+      } else {
+        prevSinglePt = null;
+      }
+    });
+
+    planetCanvas.addEventListener("pointercancel", (e) => {
+      universePointers.delete(e.pointerId);
+      prevPinchDist = null;
+      prevSinglePt = null;
+    });
+
+    planetCanvas.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        if (universeMode === "space") {
+          targetSpaceDist = Math.max(5.5, Math.min(36, targetSpaceDist + e.deltaY * 0.016));
+          checkAutoEnterClosestPlanet();
+        } else {
+          insideFov = Math.max(42, Math.min(92, insideFov + e.deltaY * 0.03));
+          camera.fov = insideFov;
+          camera.updateProjectionMatrix();
+        }
+      },
+      { passive: false }
+    );
+
+    document.getElementById("zoomInPlanetBtn").addEventListener("click", () => {
+      if (universeMode === "space") {
+        targetSpaceDist = Math.max(5.5, targetSpaceDist - 4.5);
+        checkAutoEnterClosestPlanet();
+      } else {
+        insideFov = Math.max(42, insideFov - 8);
+        camera.fov = insideFov;
+        camera.updateProjectionMatrix();
+      }
+    });
+
+    document.getElementById("zoomOutPlanetBtn").addEventListener("click", () => {
+      if (universeMode === "space") {
+        targetSpaceDist = Math.min(36, targetSpaceDist + 4.5);
+      } else {
+        insideFov = Math.min(92, insideFov + 8);
+        camera.fov = insideFov;
+        camera.updateProjectionMatrix();
+      }
+    });
+
+    function animateThreeUniverse() {
+      requestAnimationFrame(animateThreeUniverse);
+
+      if (universeMode === "space") {
+        if (universePointers.size === 0) {
+          spaceYaw += 0.0014;
+        }
+        currentSpaceDist += (targetSpaceDist - currentSpaceDist) * 0.09;
+        const zoomHudEl = document.getElementById("universeZoomHud");
+        if (zoomHudEl) {
+          zoomHudEl.textContent = `${Math.round((23 / currentSpaceDist) * 100)}%`;
+        }
+
+        camera.position.x = Math.sin(spaceYaw) * Math.cos(spacePitch) * currentSpaceDist;
+        camera.position.y = Math.sin(spacePitch) * currentSpaceDist;
+        camera.position.z = Math.cos(spaceYaw) * Math.cos(spacePitch) * currentSpaceDist;
+        camera.lookAt(0, 0, 0);
+
+        for (const p of heroPlanetMeshes) {
+          p.rotation.y += 0.007;
+          p.userData.angle += p.userData.orbitSpeed;
+          p.position.x = Math.cos(p.userData.angle) * p.userData.orbitRadius;
+          p.position.z = Math.sin(p.userData.angle) * p.userData.orbitRadius;
+        }
+      } else {
+        if (universePointers.size === 0) {
+          insideYaw += 0.0012;
+        }
+        const lookX = Math.sin(insideYaw) * Math.cos(insidePitch);
+        const lookY = Math.sin(insidePitch);
+        const lookZ = -Math.cos(insideYaw) * Math.cos(insidePitch);
+        camera.position.set(0, 0, 0);
+        camera.lookAt(lookX * 10, lookY * 10, lookZ * 10);
+        updateInteriorDomScreensProjection();
+      }
+
+      renderer.render(scene, camera);
+    }
+    animateThreeUniverse();
+
+    /**
+     * =========================================================================
+     * 6. FULLSCREEN MEMORY DETAIL MODAL
+     * =========================================================================
+     */
+    const memoryModal = document.getElementById("memoryModal");
+    const modalRealPhotoEl = document.getElementById("modalRealPhotoEl");
+    const modalRealVideoEl = document.getElementById("modalRealVideoEl");
+    const modalDemoMediaCanvas = document.getElementById("modalDemoMediaCanvas");
+    const modalDemoCtx = modalDemoMediaCanvas.getContext("2d");
+
+    let modalPlanetIdx = 0;
+    let modalMemoryIdx = 0;
+    let modalAnimRaf = null;
+
+    function stopModalDemoLoop() {
+      if (modalAnimRaf) {
+        cancelAnimationFrame(modalAnimRaf);
+        modalAnimRaf = null;
+      }
+    }
+
+    function startModalDemoLoop(mem) {
+      stopModalDemoLoop();
+      let tick = 0;
+      function draw() {
+        tick++;
+        renderMemoryArtworkFrame(
+          modalDemoCtx,
+          modalDemoMediaCanvas.width,
+          modalDemoMediaCanvas.height,
+          mem,
+          tick
+        );
+        if (mem.type === "video") {
+          modalAnimRaf = requestAnimationFrame(draw);
+        }
+      }
+      draw();
+    }
+
+    function openMemoryLightbox(planetIdx, memIdx) {
+      modalPlanetIdx = planetIdx;
+      const planet = MEMORIES_AND_CONFIG.planets[planetIdx];
+      const list = planet.memories;
+      modalMemoryIdx = (memIdx + list.length) % list.length;
+      const item = list[modalMemoryIdx];
+
+      stopModalDemoLoop();
+      modalRealVideoEl.pause();
+      modalRealPhotoEl.classList.add("hidden");
+      modalRealVideoEl.classList.add("hidden");
+      modalDemoMediaCanvas.classList.add("hidden");
+
+      if (item.realSrc && item.type === "photo") {
+        modalRealPhotoEl.src = resolveSafeMediaUrl(item.realSrc);
+        modalRealPhotoEl.classList.remove("hidden");
+      } else if (item.realSrc && item.type === "video") {
+        modalRealVideoEl.src = resolveSafeMediaUrl(item.realSrc);
+        modalRealVideoEl.classList.remove("hidden");
+        modalRealVideoEl.play().catch(() => {});
+      } else {
+        modalDemoMediaCanvas.classList.remove("hidden");
+        startModalDemoLoop(item);
+      }
+
+      document.getElementById("modalPlanetBadge").textContent = `🪐 ${planet.shortLabel}`;
+      document.getElementById("modalTypeBadge").textContent =
+        item.type === "video" ? `🎬 ${item.date}` : `📸 ${item.date}`;
+      document.getElementById("modalTitleText").textContent = item.title;
+      document.getElementById("modalCaptionText").textContent = `“${item.caption}”`;
+      document.getElementById("modalCounterText").textContent = `${modalMemoryIdx + 1} / ${list.length}`;
+
+      memoryModal.classList.remove("hidden");
+      memoryModal.classList.add("flex");
+    }
+
+    function closeMemoryLightbox() {
+      stopModalDemoLoop();
+      modalRealVideoEl.pause();
+      memoryModal.classList.add("hidden");
+      memoryModal.classList.remove("flex");
+    }
+
+    document.getElementById("closeMemoryModalBtn").addEventListener("click", closeMemoryLightbox);
+    memoryModal.addEventListener("click", (e) => {
+      if (e.target === memoryModal) closeMemoryLightbox();
+    });
+    document.getElementById("modalPrevBtn").addEventListener("click", () => {
+      openMemoryLightbox(modalPlanetIdx, modalMemoryIdx - 1);
+    });
+    document.getElementById("modalNextBtn").addEventListener("click", () => {
+      openMemoryLightbox(modalPlanetIdx, modalMemoryIdx + 1);
+    });
+
+    /**
+     * =========================================================================
+     * 7. ACT III: "WHAT YOU MEAN TO MY LIFE"
+     * =========================================================================
+     */
+    const meaningPillarsGrid = document.getElementById("meaningPillarsGrid");
+
+    MEMORIES_AND_CONFIG.meaningPillars.forEach((pillar, idx) => {
+      const card = document.createElement("div");
+      card.className =
+        "meaning-card moonlit-glass rounded-3xl p-6 sm:p-7 cursor-pointer text-left border border-slate-200/20 flex flex-col justify-between";
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-3xl">${pillar.icon}</span>
+            <span class="text-[10px] uppercase tracking-widest text-amber-200/85">0${idx + 1}</span>
+          </div>
+          <h3 class="font-celestial text-xl font-bold text-amber-200">${pillar.title}</h3>
+          <p class="text-xs text-sky-200/80 mt-1">${pillar.short}</p>
+          <p class="font-poetic italic text-lg sm:text-xl text-white/95 mt-4 leading-relaxed">
+            “${pillar.detail}”
+          </p>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".meaning-card").forEach((c) => c.classList.remove("active-pillar"));
+        card.classList.add("active-pillar");
+        const chordNotes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+        playGrandPianoNote(chordNotes[idx % chordNotes.length], 1.8, 0.18);
+      });
+
+      meaningPillarsGrid.appendChild(card);
+    });
+
+    let reasonIndex = 0;
+    document.getElementById("nextLoveReasonBtn").addEventListener("click", () => {
+      reasonIndex = (reasonIndex + 1) % MEMORIES_AND_CONFIG.loveReasons.length;
+      document.getElementById("loveReasonDisplay").textContent = MEMORIES_AND_CONFIG.loveReasons[reasonIndex];
+      playGrandPianoNote(440.0, 1.6, 0.16);
+    });
+
+    /**
+     * =========================================================================
+     * 8. ACT IV: 18 LUNAR LIGHTS HEART CONSTELLATION + GRAND PIANO NOTES
+     * =========================================================================
+     */
+    const lunarLightsGroup = document.getElementById("lunarLightsGroup");
+    const moonRipplesGroup = document.getElementById("moonRipplesGroup");
+    const heartWireLine = document.getElementById("heartWireLine");
+    const litLightsSet = new Set();
+
+    const heartCoords = [];
+    for (let i = 0; i < 18; i++) {
+      const t = (i / 18) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      heartCoords.push({
+        x: 250 + hx * 12.2,
+        y: 205 + hy * 12.2
+      });
+    }
+
+    heartWireLine.setAttribute(
+      "points",
+      [...heartCoords, heartCoords[0]].map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")
+    );
+
+    function triggerMoonRipple(x, y) {
+      const ripple = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ripple.setAttribute("cx", x);
+      ripple.setAttribute("cy", y);
+      ripple.setAttribute("r", "12");
+      ripple.setAttribute("fill", "none");
+      ripple.setAttribute("stroke", "#fde68a");
+      ripple.setAttribute("stroke-width", "2.2");
+      ripple.setAttribute("class", "moon-ripple-ring");
+      moonRipplesGroup.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 1200);
+    }
+
+    function activatePianoStarLight(index) {
+      const data = MEMORIES_AND_CONFIG.lunarLights[index];
+      const pt = heartCoords[index];
+      if (!data || !pt) return;
+
+      playGrandPianoNote(data.freq, 2.5, 0.28);
+
+      litLightsSet.add(index);
+      triggerMoonRipple(pt.x, pt.y);
+
+      const node = document.getElementById(`lunarLightNode-${index}`);
+      if (node) {
+        node.classList.add("light-orb-lit");
+        node.querySelector("circle.orb-core").setAttribute("fill", "#fde68a");
+        node.querySelector("circle.orb-glow").setAttribute("fill", "rgba(253,230,138,0.42)");
+      }
+
+      const numStr = String(index + 1).padStart(2, "0");
+      document.getElementById("litCountBadge").textContent = `${litLightsSet.size} / 18`;
+      document.getElementById("lightIndexPill").textContent = `Light ${numStr} of 18`;
+      document.getElementById("lightNoteBadge").textContent = `🎹 Note ${data.note} • ${data.freq.toFixed(1)} Hz`;
+      document.getElementById("lightEmojiIcon").textContent = index === 17 ? "🌕" : "🌙";
+      document.getElementById("lightNoteTitle").textContent = `Note ${data.note} • ${data.title}`;
+      document.getElementById("lightNoteMessage").textContent = `“${data.meaning}”`;
+
+      if (litLightsSet.size === 18) {
+        spawnFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 65);
+      }
+    }
+
+    heartCoords.forEach((pt, idx) => {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("id", `lunarLightNode-${idx}`);
+      g.setAttribute("class", "cursor-pointer");
+      g.innerHTML = `
+        <circle class="orb-glow" cx="${pt.x}" cy="${pt.y}" r="18" fill="rgba(147,197,253,0.16)" />
+        <circle class="orb-core" cx="${pt.x}" cy="${pt.y}" r="8" fill="#e2e8f0" stroke="#fde68a" stroke-width="1.5" />
+        <text x="${pt.x}" y="${pt.y - 13}" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">
+          ${idx + 1}
+        </text>
+      `;
+      g.addEventListener("click", () => activatePianoStarLight(idx));
+      lunarLightsGroup.appendChild(g);
+    });
+
+    let melodyPlaying = false;
+
+    function speakRomanticILoveYou() {
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance("Happy 18th Birthday. I love you.");
+          utter.rate = 0.86;
+          utter.pitch = 1.08;
+          utter.volume = 0.95;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {}
+      }
+      [349.23, 440.0, 523.25, 659.25].forEach((f, idx) => {
+        setTimeout(() => playGrandPianoNote(f, 3.0, 0.2), idx * 140);
+      });
+    }
+
+    document.getElementById("playMelodyBtn").addEventListener("click", () => {
+      if (melodyPlaying) return;
+      melodyPlaying = true;
+      const btn = document.getElementById("playMelodyBtn");
+      btn.textContent = "🎹 Playing Birthday Song...";
+
+      let cumulativeTime = 0;
+      for (let i = 0; i < 18; i++) {
+        const stepDelay = MEMORIES_AND_CONFIG.lunarLights[i].delay || 550;
+        setTimeout(() => {
+          activatePianoStarLight(i);
+          if (i === 17) {
+            setTimeout(() => {
+              speakRomanticILoveYou();
+              melodyPlaying = false;
+              btn.textContent = "▶ Replay Birthday Song & “I Love You”";
+            }, 650);
+          }
+        }, cumulativeTime);
+        cumulativeTime += stepDelay;
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 9. ACT V: INTERACTIVE 3-2-1 WISH COUNTDOWN & SPLITTABLE 18TH CAKE
+     * =========================================================================
+     */
+    const startWishCountdownBtn = document.getElementById("startWishCountdownBtn");
+    const splitCakeBtn = document.getElementById("splitCakeBtn");
+    const wishCountdownBadge = document.getElementById("wishCountdownBadge");
+    const cakeInstructionText = document.getElementById("cakeInstructionText");
+    const birthdayCakeStage = document.getElementById("birthdayCakeStage");
+    const cakeSliceGuide = document.getElementById("cakeSliceGuide");
+
+    let candlesBlownOut = false;
+    let cakeAlreadySplit = false;
+    let cakeSwipeStart = null;
+
+    startWishCountdownBtn.addEventListener("click", () => {
+      if (candlesBlownOut) return;
+      startWishCountdownBtn.disabled = true;
+
+      let count = 3;
+      wishCountdownBadge.textContent = `Close your eyes & make a wish... ${count}`;
+      playGrandPianoNote(392.0, 0.9, 0.16);
+
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          wishCountdownBadge.textContent = `Close your eyes & make a wish... ${count}`;
+          playGrandPianoNote(count === 2 ? 440.0 : 493.88, 0.9, 0.16);
+        } else {
+          clearInterval(timer);
+          candlesBlownOut = true;
+
+          document.getElementById("flameLeft").classList.add("hidden");
+          document.getElementById("flameRight").classList.add("hidden");
+          document.getElementById("smokeLeft").classList.remove("hidden");
+          document.getElementById("smokeRight").classList.remove("hidden");
+
+          playGrandPianoNote(523.25, 2.2, 0.22);
+          wishCountdownBadge.textContent = "🌙 Wish Sent to the Moon! 🌙";
+          cakeInstructionText.textContent =
+            "Step 2: Swipe across the cake (or tap the button below) to split it open! 🔪🎂";
+
+          startWishCountdownBtn.classList.add("hidden");
+          splitCakeBtn.classList.remove("hidden");
+          cakeSliceGuide.classList.remove("hidden");
+        }
+      }, 1000);
+    });
+
+    function performCakeSplit() {
+      if (cakeAlreadySplit) return;
+      if (!candlesBlownOut) {
+        candlesBlownOut = true;
+        document.getElementById("flameLeft").classList.add("hidden");
+        document.getElementById("flameRight").classList.add("hidden");
+        startWishCountdownBtn.classList.add("hidden");
+      }
+
+      cakeAlreadySplit = true;
+      cakeSliceGuide.classList.add("hidden");
+      birthdayCakeStage.classList.add("cake-split-open");
+
+      playCelebratoryChimeChord();
+      const rect = birthdayCakeStage.getBoundingClientRect();
+      spawnFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
+
+      wishCountdownBadge.textContent = "🎂 Happy 18th Birthday, My Love! 🎂";
+      cakeInstructionText.textContent = "Every piece of my heart belongs to you under tonight’s 12/12 moon ❤️";
+      splitCakeBtn.textContent = "🌙 Cake Split • Happy 18th!";
+      splitCakeBtn.disabled = true;
+    }
+
+    splitCakeBtn.addEventListener("click", performCakeSplit);
+
+    birthdayCakeStage.addEventListener("pointerdown", (e) => {
+      cakeSwipeStart = { x: e.clientX, y: e.clientY };
+    });
+    birthdayCakeStage.addEventListener("pointermove", (e) => {
+      if (!cakeSwipeStart || cakeAlreadySplit) return;
+      const dist = Math.hypot(e.clientX - cakeSwipeStart.x, e.clientY - cakeSwipeStart.y);
+      if (dist > 36) {
+        performCakeSplit();
+      }
+    });
+    birthdayCakeStage.addEventListener("pointerup", () => {
+      cakeSwipeStart = null;
+    });
+  </script>
+</body>
+</html>
